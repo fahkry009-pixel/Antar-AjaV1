@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "AntarAja",
+  "short_name": "AntarAja",
+  "description": "Antar Cepat, Praktis, dan Terpercaya! Antar makanan, titipan belanja, dan antar barang.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2a55",
+  "theme_color": "#0b2a55",
+  "categories": ["business", "food"],
+  "icons": [
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [{"name": "Pesan Sekarang", "url": "./#order", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}]
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AntarAja — Antar Cepat, Praktis, dan Terpercaya!</title>
+<meta name="description" content="AntarAja: jasa antar makanan, titipan belanja, dan antar barang di Winongan, Grati, Rejoso, dan Ranggeh.">
+<meta name="theme-color" content="#0b2a55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2H9zM9 11h6M9 15h6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 12 12 20a2 2 0 0 1-3 0L3 14V4h10l7 7a2 2 0 0 1 0 1z"/><circle cx="8" cy="9" r="1.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 21V3c-2.5 1-4 4-4 8h4"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .7a4 4 0 0 1-1.7-1.7l.7-1-1-2z"/></symbol>
+<symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></symbol>
+</defs></svg>
+
+<div id="offBar" hidden>Tidak ada koneksi internet. Peta, pencarian alamat, rute, dan WhatsApp butuh internet.</div>
+
+<main class="app">
+<section class="view home active" data-view="home">
+ <header class="hero">
+  <div class="brand"><img src="assets/images/logo.svg" alt="Logo AntarAja" width="60" height="60"><div><h1>AntarAja</h1><p>Antar Cepat, Praktis, dan Terpercaya!</p></div></div>
+  <div class="status" id="statusChip"><span class="dot"></span><b id="statusText">Memeriksa…</b></div>
+  <p class="status-sub" id="statusSub"></p>
+  <div class="hero-actions">
+   <button class="btn yellow" data-go="order">Pesan Sekarang</button>
+   <a class="btn ghost" data-wa target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp Admin</a>
+  </div>
+ </header>
+ <div class="content">
+  <section class="card"><h2>Jam Operasional</h2>
+   <ul class="hours"><li><span>Senin–Jumat</span><b>15.00–21.00 WIB</b></li><li><span>Sabtu–Minggu</span><b>07.00–21.00 WIB</b></li></ul></section>
+  <section><h2 class="sec">Layanan Kami</h2><div class="services" id="svcHome"></div></section>
+  <section class="card"><h2>Tarif Pengantaran</h2><div data-tariff></div>
+   <p class="note">Tarif dihitung dari jarak rute jalan.</p><button class="btn blue block" data-go="tariff">Lihat Detail Tarif</button></section>
+  <section class="card"><h2>Wilayah Pelayanan</h2><p>AntarAja melayani pengantaran di wilayah:</p>
+   <div class="chips"><span>Winongan</span><span>Grati</span><span>Rejoso</span><span>Ranggeh</span></div></section>
+ </div>
+</section>
+
+<section class="view" data-view="order">
+ <div class="pagehead"><h2>Pesan Antaran</h2><p>Isi data, tentukan lokasi di peta, lalu kirim lewat WhatsApp.</p></div>
+ <div class="content">
+  <form id="orderForm" class="card" novalidate onsubmit="return false">
+   <label>Nama Pelanggan<input id="fName" autocomplete="name" maxlength="60" placeholder="Nama Anda"></label>
+   <label>Nomor WhatsApp<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+   <fieldset><legend>Jenis Layanan</legend><div class="picks" id="svcPick" role="radiogroup"></div></fieldset>
+   <div class="loc"><span class="pin">A</span><div><small>Lokasi Pengambilan</small><div id="fPick" class="locval empty">Belum dipilih</div></div><button type="button" class="btn small blue" data-setloc="pickup">Atur</button></div>
+   <div class="loc"><span class="pin pin-b">B</span><div><small>Lokasi Tujuan</small><div id="fDest" class="locval empty">Belum dipilih</div></div><button type="button" class="btn small blue" data-setloc="dest">Atur</button></div>
+   <label>Detail Pesanan<textarea id="fDetail" rows="3" maxlength="500" placeholder="Contoh: Nasi goreng 2 porsi, tidak pedas"></textarea></label>
+  </form>
+  <section class="card"><h2>Ringkasan Pesanan</h2>
+   <dl class="sum"><dt>Layanan</dt><dd id="sSvc">—</dd><dt>Pengambilan</dt><dd id="sPick">—</dd><dt>Tujuan</dt><dd id="sDest">—</dd><dt>Jarak</dt><dd id="sKm">—</dd><dt>Tarif</dt><dd id="sFee">—</dd></dl>
+   <div id="routeNote" class="msg" hidden></div></section>
+  <a id="waSend" class="btn wa block" role="button" aria-disabled="true" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span id="waLabel">Pesan Melalui WhatsApp</span></a>
+  <p class="missing" id="missing"></p>
+  <p class="note">Tidak ada pembayaran online di aplikasi ini. Pesanan dikonfirmasi admin lewat WhatsApp.</p>
+ </div>
+</section>
+
+<section class="view maps" data-view="maps">
+ <div class="mapbar">
+  <form id="searchForm" class="search"><input id="searchInput" type="search" enterkeyhint="search" placeholder="Cari alamat, jalan, atau desa…"><button class="btn blue small" aria-label="Cari alamat"><svg class="i"><use href="#i-search"/></svg></button></form>
+  <div class="seg" id="modeSeg"><button type="button" data-mode="pickup" class="on"><span class="pin">A</span>Pengambilan</button><button type="button" data-mode="dest"><span class="pin pin-b">B</span>Tujuan</button><button type="button" id="gpsBtn"><svg class="i"><use href="#i-gps"/></svg>GPS</button></div>
+  <ul id="searchResults" class="results" hidden></ul>
+ </div>
+ <div class="mapwrap"><div id="map"></div><div class="mapfallback" id="mapFallback" hidden>Peta belum bisa dimuat. Peta membutuhkan koneksi internet. Sambungkan internet lalu muat ulang aplikasi.</div></div>
+ <div class="mapinfo">
+  <div id="mapMsg" class="msg"></div>
+  <div id="routeBox" class="card" hidden>
+   <div class="rb"><div><small>Jarak rute jalan</small><b id="rbKm">—</b></div><div><small>Tarif</small><b id="rbFee">—</b></div></div>
+   <p class="note" id="rbRange"></p>
+   <button class="btn yellow block" data-go="order">Lanjut Pesan</button></div>
+  <button type="button" class="btn small ghost-d" id="resetBtn">Reset lokasi</button>
+ </div>
+</section>
+
+<section class="view" data-view="tariff">
+ <div class="pagehead"><h2>Tarif Pengantaran</h2><p>Dihitung otomatis dari jarak rute jalan yang sebenarnya, bukan garis lurus.</p></div>
+ <div class="content">
+  <section class="card"><div data-tariff></div><p class="note">Jarak tepat di batas masuk ke tarif yang lebih rendah (contoh: 2,00 km = Rp8.000; 2,01 km = Rp10.000).</p></section>
+  <section class="card"><h2>Simulasi Tarif</h2><label>Jarak rute (km)<input id="simKm" inputmode="decimal" placeholder="Contoh: 5,01"></label><div id="simOut" class="simout">Masukkan jarak untuk melihat tarif.</div>
+   <table class="ex"><thead><tr><th>Jarak</th><th>Tarif</th></tr></thead><tbody id="exRows"></tbody></table></section>
+  <button class="btn yellow block" data-go="order">Pesan Sekarang</button>
+ </div>
+</section>
+
+<section class="view" data-view="profile">
+ <div class="pagehead"><h2>Profil</h2></div>
+ <div class="content">
+  <section class="card center"><img src="assets/images/logo.svg" alt="" width="72" height="72" class="plogo"><h2>AntarAja</h2><p>Antar Cepat, Praktis, dan Terpercaya!</p></section>
+  <section class="card"><dl class="sum"><dt>WhatsApp</dt><dd>083849228781</dd><dt>Wilayah</dt><dd>Winongan, Grati, Rejoso, Ranggeh</dd></dl>
+   <a class="btn wa block" data-wa target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Hubungi Admin</a></section>
+  <section class="card"><h2>Pasang Aplikasi</h2><button class="btn blue block" data-install hidden><svg class="i"><use href="#i-dl"/></svg>Pasang AntarAja</button>
+   <p class="note" id="installHint">Di Chrome Android: buka menu ⋮ lalu pilih “Pasang aplikasi” atau “Tambahkan ke layar utama”.</p></section>
+  <p class="note">Peta &copy; kontributor OpenStreetMap. Pencarian alamat memakai Nominatim, rute memakai OSRM. Layanan ini butuh internet.</p>
+ </div>
+</section>
+</main>
+
+<nav aria-label="Navigasi utama">
+ <button data-go="home" class="on"><svg class="i"><use href="#i-home"/></svg>Beranda</button>
+ <button data-go="order"><svg class="i"><use href="#i-order"/></svg>Pesan</button>
+ <button data-go="maps"><svg class="i"><use href="#i-map"/></svg>Maps</button>
+ <button data-go="tariff"><svg class="i"><use href="#i-tag"/></svg>Tarif</button>
+ <button data-go="profile"><svg class="i"><use href="#i-user"/></svg>Profil</button>
+</nav>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="js/config.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/operational-hours.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
