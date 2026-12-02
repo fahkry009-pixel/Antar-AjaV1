@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b2a55">
+<title>Admin AntarAja</title>
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div id="boot"><p id="bootMsg">Memuat…</p><button id="bootRetry" class="btn" hidden onclick="location.reload()">Coba lagi</button></div>
+
+<section id="login" hidden>
+ <form id="loginForm" class="card login">
+  <img src="assets/images/logo.svg" alt="" width="64" height="64">
+  <h1>Admin AntarAja</h1><p class="mut">Masuk untuk mengelola pengaturan bisnis.</p>
+  <label>Email<input id="lEmail" type="email" autocomplete="username" required></label>
+  <label>Kata sandi<input id="lPass" type="password" autocomplete="current-password" required></label>
+  <div id="lErr" class="msg err" hidden></div>
+  <button id="lBtn" class="btn">Masuk</button>
+ </form>
+</section>
+
+<section id="dash" hidden>
+ <header class="top"><div><b>Admin AntarAja</b><small id="who"></small></div><a class="lnk" href="./">Lihat Website</a><button id="logout" class="btn ghost">Keluar</button></header>
+ <nav class="tabs" id="tabs">
+  <button data-t="sum" class="on">Ringkasan</button><button data-t="gen">Umum</button><button data-t="hrs">Jam</button><button data-t="prc">Tarif</button><button data-t="svc">Layanan</button><button data-t="area">Wilayah</button>
+ </nav>
+ <main>
+  <section class="panel on" data-p="sum">
+   <div class="grid">
+    <div class="card"><small>Nama bisnis</small><b id="ovName">—</b></div>
+    <div class="card"><small>Status operasional</small><b id="ovStatus">—</b><span class="mut" id="ovNote"></span></div>
+    <div class="card"><small>Penerimaan pesanan</small><b id="ovAcc">—</b></div>
+    <div class="card"><small>Layanan aktif</small><b id="ovSvc">—</b></div>
+   </div>
+   <div class="card"><h2>Tarif saat ini</h2><div id="ovTariff"></div></div>
+  </section>
+
+  <section class="panel" data-p="gen"><form id="fGen" class="card" data-form novalidate>
+   <h2>Pengaturan Umum</h2>
+   <label>Nama bisnis<input id="gName" maxlength="60"></label>
+   <label>Slogan<input id="gSlogan" maxlength="120"></label>
+   <label>Nomor WhatsApp admin (penerima pesanan)<input id="gWa" inputmode="tel" placeholder="6283849228781"></label>
+   <label class="sw"><input id="gAcc" type="checkbox"><span>Menerima pesanan</span></label>
+   <p class="mut">Jika dimatikan, pelanggan tidak bisa mengirim pesanan.</p>
+   <button class="btn" type="submit">Simpan</button></form></section>
+
+  <section class="panel" data-p="hrs"><form id="fHrs" class="card" data-form novalidate>
+   <h2>Jam Operasional (WIB)</h2><div id="hrsRows"></div><p class="mut">Hari yang dimatikan dianggap tutup.</p>
+   <button class="btn" type="submit">Simpan</button></form></section>
+
+  <section class="panel" data-p="prc"><form id="fPrc" class="card" data-form novalidate>
+   <h2>Tarif Pengantaran (Rp)</h2>
+   <label>0–2 km<input id="p0" type="number" min="1" step="1" inputmode="numeric"></label>
+   <label>Lebih dari 2–5 km<input id="p1" type="number" min="1" step="1" inputmode="numeric"></label>
+   <label>Lebih dari 5–8 km<input id="p2" type="number" min="1" step="1" inputmode="numeric"></label>
+   <label>Lebih dari 8–10 km<input id="p3" type="number" min="1" step="1" inputmode="numeric"></label>
+   <label>Batas jarak maksimum (km)<input id="pMax" type="number" min="0.5" max="10" step="0.5" inputmode="decimal"></label>
+   <p class="mut">Di atas batas ini pelanggan diarahkan menghubungi admin. Batas paling besar 10 km karena tarif tersedia sampai 10 km.</p>
+   <button class="btn" type="submit">Simpan</button></form></section>
+
+  <section class="panel" data-p="svc"><div id="svcList"></div></section>
+  <section class="panel" data-p="area"><div class="card"><h2>Wilayah Layanan</h2><div id="areaList"></div></div></section>
+ </main>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/operational-hours.js"></script>
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
